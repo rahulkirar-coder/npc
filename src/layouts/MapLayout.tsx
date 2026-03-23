@@ -5,6 +5,7 @@ import { Header } from "../components/Header";
 export const MapLayout = () => {
   return (
     <div
+      id="dashboard-root"
       style={{
         position: "relative",
         width: "100vw",

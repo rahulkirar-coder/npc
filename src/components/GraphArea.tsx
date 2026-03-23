@@ -140,6 +140,7 @@ export const GraphArea = () => {
         mapStyle={MAP_STYLE}
         mapboxAccessToken={MAPBOX_TOKEN}
         terrain={{ source: "mapbox-dem", exaggeration: 1.5 }}
+        preserveDrawingBuffer={true}
       >
         <NavigationControl position="bottom-right" />
 

@@ -10,31 +10,12 @@ import {
   HOVER_COLOR,
   parseRobustCSV,
   ZOOM_OUT_VAL,
-  DOHA_FLAG_COLOR,
 } from "../util";
 import { useLocation, useNavigate } from "react-router-dom";
-import { ChartToggleBtn } from "../components/PopulationToggleBtn";
 import { MainLayout } from "../wrappers/mainWrapper";
 import { LegendTable } from "../components/molicules";
 import { getRouteFromGraphScreen, mapCall } from "../utils/commonFunction";
 import { apiMethod } from "../api";
-
-
-// --- Styles ---
-const RESET_BTN_STYLE: React.CSSProperties = {
-  pointerEvents: "auto",
-  backgroundColor: "#A30134",
-  borderRadius: "50px",
-  padding: "8px 18px",
-  color: "#fff",
-  fontSize: "14px",
-  fontWeight: "500",
-  cursor: "pointer",
-  alignItems: "center",
-  transition: "all 0.2s ease",
-  fontFamily: "Poppins",
-  border: "none",
-}
 
 export const PopulationScreen = () => {
   const dispatch = useDispatch();
@@ -155,20 +136,20 @@ export const PopulationScreen = () => {
   const [updateData, setUpdateData] = useState<any>(null)
 
   const handleResetFilters = async () => {
-      setUpdateData(null)
-      setSelectedAgeGroups([]);
-      setSelectedGender(null);
-      setSelectedMaritalStatus([]);
-      setSelectedEducation([]);
-      setSelectedNationalities([]);
-      setSelectedZone(null); // Reset Zone
-      if (map) {
-        map.flyTo({
-          center: [51.5348, 25.2867],
-          zoom: 10,
-          duration: 1500,
-        });
-      }
+    setUpdateData(null)
+    setSelectedAgeGroups([]);
+    setSelectedGender(null);
+    setSelectedMaritalStatus([]);
+    setSelectedEducation([]);
+    setSelectedNationalities([]);
+    setSelectedZone(null); // Reset Zone
+    if (map) {
+      map.flyTo({
+        center: [51.5348, 25.2867],
+        zoom: 10,
+        duration: 1500,
+      });
+    }
 
   };
 
@@ -300,26 +281,20 @@ export const PopulationScreen = () => {
     if (!map || isTransitioning.current) return;
     isTransitioning.current = true;
     stopCinematicMode();
+
+    // Direct flyTo without zoom-out transition
     map.flyTo({
-      zoom: ZOOM_OUT_VAL,
-      duration: 3000,
+      center: [51.5348, 25.2867],
+      zoom: 10,
+      pitch: 60,
+      duration: 2000,
       essential: true,
     });
+
     setTimeout(() => {
       onComplete();
-      setTimeout(() => {
-        map.flyTo({
-          center: [51.5348, 25.2867],
-          zoom: 10,
-          pitch: 60,
-          duration: 3000,
-          essential: true,
-        });
-        setTimeout(() => {
-          isTransitioning.current = false;
-        }, 3000);
-      }, 100);
-    }, 3000);
+      isTransitioning.current = false;
+    }, 2000);
   };
 
   const startCinematicAnimation = () => {
@@ -395,14 +370,41 @@ export const PopulationScreen = () => {
 
   useEffect(() => {
     const fetchBlocks = async () => {
-      try {
-        const response = await fetch("/block.csv");
-        const text = await response.text();
-        const rows = parseRobustCSV(text);
-        setBlockData(rows);
-      } catch (error) {
-        console.error("Failed to load block data:", error);
+      const baseUrl = window.location.origin;
+      const isProduction = baseUrl.includes('run.app') || baseUrl.includes('vercel.app');
+      
+      // Try all possible CSV locations in production
+      const productionPaths = [
+        '/block.csv',
+        '/public/block.csv',
+      ];
+      
+      const localPaths = ['/block.csv', '/public/block.csv'];
+      
+      const pathsToTry = isProduction ? productionPaths : localPaths;
+      
+      for (const path of pathsToTry) {
+        try {
+          console.log(`Trying to fetch CSV from: ${path}`);
+          const response = await fetch(path);
+          if (response.ok) {
+            console.log(`✅ Successfully loaded CSV from: ${path}`);
+            const text = await response.text();
+            const rows = parseRobustCSV(text);
+            console.log(`Loaded ${rows.length} rows`);
+            setBlockData(rows);
+            return;
+          } else {
+            console.log(`❌ Failed to fetch from ${path}: ${response.status}`);
+          }
+        } catch (error) {
+          console.log(`❌ Error fetching from ${path}:`, error);
+        }
       }
+      
+      // If all attempts fail, set empty data
+      console.log('🚨 All CSV loading attempts failed, using empty data');
+      setBlockData([]);
     };
     fetchBlocks();
   }, []);
@@ -478,7 +480,7 @@ export const PopulationScreen = () => {
       } catch (e) {
         console.error(e);
       } finally {
-        setTimeout(() => dispatch(setLoading(false)), 500);
+        dispatch(setLoading(false));
       }
     };
     loadApiData();
@@ -952,6 +954,13 @@ export const PopulationScreen = () => {
   const RaviChatText = chatInfo?.text || "Good morning. Qatar’s population is 3.7M (+4% vs 2020). 28.02% are university educated.";
   const RaviChatQuestion = chatInfo?.question || "Population analysis by block in Doha";
 
+  const COMMON_CHIPS = [
+    "What is the total population of Qatar?",
+    "What is the total male population of Qatar?",
+    "What is the total female population of Qatar?",
+    "What is the total Qatari population?",
+    "What is the total non-Qatari population?",
+  ];
   return (
     <MainLayout
       leftSideRaviChatData={{
@@ -964,7 +973,7 @@ export const PopulationScreen = () => {
       }}
 
       leftSideChatInputData={{
-        chips: chatInfo?.recommendations || [],
+        chips: chatInfo?.recommendations || COMMON_CHIPS,
         onSubmit: processTextAndNavigate,
         onDataUpdate: handleDataUpdate
       }}
@@ -994,6 +1003,7 @@ export const PopulationScreen = () => {
         { item: selectedMaritalStatus, toggle: handleMaritalStatusToggle },
         { item: selectedEducation, toggle: handleEducationToggle }]
       }
+      zoneData={selectedZone}
     >
 
       <div style={{
@@ -1002,17 +1012,22 @@ export const PopulationScreen = () => {
         justifyContent: isRightPanelOpen ? "space-between" : "flex-end",
         height: "100%"
       }}>
-
         {panelData && isRightPanelOpen && (
-          <div style={{ display: "flex", flexDirection: "column", gap: "10px", height: "100%" }}>
-            <div style={{
-              height: "90%",
-              zIndex: 100,
-              overflowY: "auto",
-              scrollbarWidth: "none",
-              pointerEvents: "auto",
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              gap: "10px",
+              height: "100%"
             }}>
-
+            <div id="right-panel-wrapper"
+              style={{
+                height: "90%",
+                zIndex: 100,
+                overflowY: "auto",
+                // scrollbarWidth: "none",
+                pointerEvents: "auto",
+              }}>
               <RightPanel
                 data={panelData}
                 onStartTransition={stopCinematicMode}

@@ -39,7 +39,7 @@ const PROGRESS_TEXT_STYLE: React.CSSProperties = {
   fontSize: "48px",
   fontWeight: "700",
   color: DOHA_FLAG_COLOR,
-  fontFamily: "Inter, sans-serif",
+  fontFamily: "'Lusail', sans-serif",
   textShadow: "0 4px 10px rgba(0,0,0,0.3)",
 };
 
@@ -86,7 +86,7 @@ const PEARL_ICON_STYLE: React.CSSProperties = {
 
 const TEXT_STYLE: React.CSSProperties = {
   color: "#fff",
-  fontFamily: "Inter, sans-serif",
+  fontFamily: "'Lusail', sans-serif",
   fontSize: "14px",
   fontWeight: 500,
   whiteSpace: "nowrap",
@@ -173,12 +173,14 @@ export const LoadingOverlay = () => {
           progress += 0.1;
           dispatch(setLoadingDuration(progress));
         } else {
-          dispatch(setLoadingDuration(100));
+          dispatch(setLoadingDuration(96));
 
-          clearInterval(interval);
+          if (progress >= 99 && !isLoading) {
+            clearInterval(interval);
+          }
 
+          // Don't auto-dismiss loading - let the calling component handle it
           dispatch(setIsLocalLoading(false));
-          dispatch(setLoading(false));
         }
       }, updateFrequency);
     }

@@ -26,6 +26,8 @@ export default defineConfig({
       include: [/node_modules/],
       transformMixedEsModules: true,
     },
+    // Ensure public assets are copied
+    copyPublicDir: true,
   },
   define: {
     "process.env.NODE_ENV": JSON.stringify(

@@ -10,7 +10,7 @@ export const CircleLegendIcon = ({ color, label, opacity }: { color: string, lab
                     opacity: opacity,
                 }}
             />
-            <span>{label}</span>
+            <span style={{fontFamily:"Lusail, sans-serif",fontSize:"10px"}}>{label}</span>
         </div>
     )   
 }
@@ -28,7 +28,7 @@ export const DiamondLegendIcon = ({ color, label }: { color: string, label: stri
                     backgroundColor: color,
                 }}
             ></span>
-            <span>{label}</span>
+            <span style={{fontFamily:"Lusail, sans-serif",fontSize:"10px"}}>{label}</span>
         </div>
     )
 }

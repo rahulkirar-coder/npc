@@ -17,6 +17,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { COMMON_TOGGLE_TOP } from "../utils/style";
 import { MainLayout } from "../wrappers/mainWrapper";
 import { ChartToggleBtn } from "../components/PopulationToggleBtn";
+import { number } from "@elevenlabs/elevenlabs-js/core/schemas";
 
 // ... [STYLES KEPT SAME] ...
 const SCREEN_STYLE: React.CSSProperties = {
@@ -60,19 +61,6 @@ const TOGGLE_WRAPPER_STYLE: React.CSSProperties = {
   backdropFilter: "blur(10px)",
   boxShadow: "0 4px 20px rgba(0, 0, 0, 0.4)",
 };
-
-const TOGGLE_BUTTON_STYLE = (active: boolean): React.CSSProperties => ({
-  padding: "8px 24px",
-  borderRadius: "24px",
-  border: "none",
-  background: active ? DOHA_FLAG_COLOR : "transparent",
-  color: active ? "#fff" : "#94a3b8",
-  fontWeight: 600,
-  fontSize: "14px",
-  cursor: "pointer",
-  transition: "all 0.3s ease",
-  outline: "none",
-});
 
 const FOOTER_WRAPPER_STYLE: React.CSSProperties = {
   position: "absolute",
@@ -151,22 +139,20 @@ export const EmploymentScreen = () => {
     if (!map || isTransitioning.current) return;
     isTransitioning.current = true;
     stopCinematicMode();
-    map.flyTo({ zoom: ZOOM_OUT_VAL, duration: 3000, essential: true });
+    
+    // Direct flyTo without zoom-out transition
+    map.flyTo({
+      center: [51.5348, 25.2867],
+      zoom: 10,
+      pitch: 60,
+      duration: 2000,
+      essential: true,
+    });
+    
     setTimeout(() => {
       onComplete();
-      setTimeout(() => {
-        map.flyTo({
-          center: [51.5348, 25.2867],
-          zoom: 10,
-          pitch: 60,
-          duration: 3000,
-          essential: true,
-        });
-        setTimeout(() => {
-          isTransitioning.current = false;
-        }, 3000);
-      }, 100);
-    }, 3000);
+      isTransitioning.current = false;
+    }, 2000);
   };
 
   useEffect(() => {
@@ -413,9 +399,7 @@ export const EmploymentScreen = () => {
       } catch (e) {
         console.error("Error loading data:", e);
       } finally {
-        setTimeout(() => {
-          dispatch(setLoading(false));
-        }, 500);
+        dispatch(setLoading(false));
       }
     };
     loadData();
@@ -977,6 +961,13 @@ export const EmploymentScreen = () => {
     else handleTransition("/establishment");
   };
 
+  const COMMON_CHIPS = [
+    "Total number of people who are self-employed",
+    "Total number of males who are self-employed",
+    "How many Qatari females work as professionals?",
+    "How many Qataris work as professionals?",
+  ];
+
   return (
     <MainLayout
       leftSideRaviChatData={{
@@ -989,7 +980,7 @@ export const EmploymentScreen = () => {
       }}
 
       leftSideChatInputData={{
-        chips: chatInfo?.recommendations || [],
+        chips: chatInfo?.recommendations || COMMON_CHIPS,
         onSubmit: processTextAndNavigate,
         onDataUpdate: handleDataUpdate
       }}
@@ -1017,6 +1008,7 @@ export const EmploymentScreen = () => {
         [{ item: selectedActivities, toggle: handleActivityToggle },
         { item: selectedSkills, toggle: handleSkillToggle }]
       }
+      zoneData={selectedZone}
     >
 
       <div style={{
@@ -1024,8 +1016,7 @@ export const EmploymentScreen = () => {
         gap: 5,
         height: "100%",
         overflowY: "auto",
-        scrollbarWidth: "none",
-        zIndex: 100,
+        // scrollbarWidth: "none",
         pointerEvents: "auto",
       }}>
 

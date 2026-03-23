@@ -65,26 +65,11 @@ interface Props {
 }
 
 const CHART_TITLE_STYLE: React.CSSProperties = {
-  fontSize: "13px",
+  fontSize: "18px",
   fontWeight: "600",
   color: "#FF8C69",
-  marginBottom: "10px",
-};
-
-const RESET_BTN_STYLE: React.CSSProperties = {
-  pointerEvents: "auto",
-  backgroundColor: "#A30134",
-  borderRadius: "50px",
-  padding: "8px 18px",
-  color: "#fff",
-  fontSize: "14px",
-  fontWeight: "500",
-  cursor: "pointer",
-  alignItems: "center",
-  transition: "all 0.2s ease",
-  fontFamily: "Poppins",
-  border: "none",
-  marginBottom: "10px",
+  marginBottom: "15px",
+  fontFamily: "'Lusail', sans-serif"
 };
 
 const COLORS = {
@@ -139,42 +124,6 @@ export const HouseholdRightPanel: React.FC<Props> = ({
   const isRightPanelOpen = useSelector(
     (state: AppState) => state.app.isRightPanelOpen,
   );
-
-  const handleTransition = (path: string) => {
-    if (onStartTransition) onStartTransition();
-    if (map) {
-      map.stop();
-      map.flyTo({
-        center: [51.5348, 25.2867],
-        zoom: 9,
-        pitch: 0,
-        bearing: 0,
-        duration: 2000,
-        essential: true,
-      });
-      map.once("moveend", () => navigate(path));
-    } else {
-      navigate(path);
-    }
-  };
-
-  const processTextAndNavigate = (text: string) => {
-    const lowerText = text.toLowerCase().trim();
-    if (!lowerText) return;
-    if (lowerText.includes("establishment")) handleTransition("/establishment");
-    else if (lowerText.includes("building")) handleTransition("/building");
-    else if (lowerText.includes("population")) handleTransition("/population");
-    else if (lowerText.includes("employment")) handleTransition("/employment");
-    else if (lowerText.includes("household")) handleTransition("/household");
-    else handleTransition("/population");
-  };
-
-  const COMMON_CHIPS = [
-    "Population analysis by block in Doha",
-    "Analyze establishment distribution",
-    "Building distribution by type and status",
-    "Compare population between Doha and Al Daayen",
-  ];
 
   // --- Data Transformation ---
   const nationalityData = useMemo(() => {
@@ -282,6 +231,7 @@ export const HouseholdRightPanel: React.FC<Props> = ({
           fontSize={9}
           fontWeight={isSelected ? 700 : 500}
           transform="rotate(-15)"
+          fontFamily="'Lusail', sans-serif"
         >
           {payload.value}
         </text>
@@ -303,7 +253,7 @@ export const HouseholdRightPanel: React.FC<Props> = ({
           }}
         >
           {/* CHART 1: Nationality Pie Chart */}
-          <div className="glass-card">
+          <div id="chart-14" className="glass-card">
             <div style={CHART_TITLE_STYLE}>
               Distribution of Household Held Nationality
             </div>
@@ -418,9 +368,10 @@ export const HouseholdRightPanel: React.FC<Props> = ({
                         />
                         <span
                           style={{
-                            fontSize: "13px",
                             fontWeight: "700",
                             color: "#fff",
+                            fontSize: "14px",
+                            fontFamily: "'Lusail', sans-serif"
                           }}
                         >
                           {item.name}
@@ -436,7 +387,8 @@ export const HouseholdRightPanel: React.FC<Props> = ({
                       >
                         <span
                           style={{
-                            fontSize: "16px",
+                            fontSize: "14px",
+                            fontFamily: "'Lusail', sans-serif",
                             fontWeight: "700",
                             color: item.fill,
                           }}
@@ -464,7 +416,7 @@ export const HouseholdRightPanel: React.FC<Props> = ({
 
           {/* CHART 2: Head of Household (Icon Array) */}
           {headStats.qStats && headStats.nqStats && (
-            <div className="glass-card">
+            <div id="chart-15" className="glass-card">
               <div style={CHART_TITLE_STYLE}>Head of Household</div>
               <div
                 style={{
@@ -484,14 +436,15 @@ export const HouseholdRightPanel: React.FC<Props> = ({
                   >
                     <span
                       style={{
-                        fontSize: "12px",
+                        fontSize: "14px",
+                        fontFamily: "'Lusail', sans-serif",
                         color: "#fff",
                         fontWeight: "600",
                       }}
                     >
                       Qatari Households
                     </span>
-                    <span style={{ fontSize: "10px", color: "#e2e8f0" }}>
+                    <span style={{ fontSize: "12px",fontFamily: "'Lusail', sans-serif", color: "#e2e8f0" }}>
                       {headStats.qStats.text}
                     </span>
                   </div>
@@ -529,7 +482,7 @@ export const HouseholdRightPanel: React.FC<Props> = ({
                     >
                       Non-Qatari Households
                     </span>
-                    <span style={{ fontSize: "10px", color: "#e2e8f0" }}>
+                    <span style={{ fontSize: "12px", fontFamily: "'Lusail', sans-serif", color: "#e2e8f0" }}>
                       {headStats.nqStats.text}
                     </span>
                   </div>
@@ -590,9 +543,10 @@ export const HouseholdRightPanel: React.FC<Props> = ({
                         />
                         <span
                           style={{
-                            fontSize: "11px",
+                            fontSize: "12px",
                             color: isSelected ? "#FF8C69" : "white",
                             fontWeight: isSelected ? "700" : "400",
+                            fontFamily: "'Lusail', sans-serif",
                           }}
                         >
                           {gender}
@@ -606,7 +560,7 @@ export const HouseholdRightPanel: React.FC<Props> = ({
           )}
 
           {/* CHART 3: Number of Households vs Avg Size */}
-          <div className="glass-card">
+          <div id="chart-16" className="glass-card">
             <div style={CHART_TITLE_STYLE}>
               Number of Households vs Avg. Household Size
             </div>

@@ -44,10 +44,11 @@ interface Props {
 
 // --- Styles ---
 const CHART_TITLE_STYLE: React.CSSProperties = {
-  fontSize: "13px",
+  fontSize: "18px",
   fontWeight: "600",
   color: "#FF8C69",
   marginBottom: "15px",
+  fontFamily: "'Lusail', sans-serif",
 };
 
 // --- Colors ---
@@ -192,7 +193,7 @@ export const DisabilityRightPanel: React.FC<Props> = ({
           backgroundColor: color,
         }}
       />
-      <span style={{ fontSize: "10px", color: "#cbd5e1" }}>{label}</span>
+      <span style={{ fontSize: "10px", color: "#cbd5e1", fontFamily: "'Lusail', sans-serif", }}>{label}</span>
     </div>
   );
 
@@ -203,7 +204,7 @@ export const DisabilityRightPanel: React.FC<Props> = ({
     <>
 
 
-      <div className="right-side-panel"  style={{ top: COMMON_CHART_PANEL_TOP }}>
+      <div className="right-side-panel" style={{ top: COMMON_CHART_PANEL_TOP }}>
         {/* CHART 1: Radar Chart (Spider Chart) */}
         <div className="glass-card">
           <div style={CHART_TITLE_STYLE}>
@@ -239,6 +240,7 @@ export const DisabilityRightPanel: React.FC<Props> = ({
                     borderRadius: "8px",
                     color: "#fff",
                     fontSize: "11px",
+                    fontFamily: "'Lusail', sans-serif",
                   }}
                   itemStyle={{ color: "#fff" }}
                   // @ts-ignore
@@ -288,6 +290,7 @@ export const DisabilityRightPanel: React.FC<Props> = ({
                     borderRadius: "8px",
                     color: "#fff",
                     fontSize: "11px",
+                    fontFamily: "'Lusail', sans-serif",
                   }}
                   itemStyle={{ color: "#fff" }}
                   // @ts-ignore

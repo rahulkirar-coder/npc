@@ -10,69 +10,10 @@ import {
   HOVER_COLOR,
   parseRobustCSV,
   ZOOM_OUT_VAL,
-  DOHA_FLAG_COLOR,
 } from "../util";
 import { useLocation, useNavigate } from "react-router-dom";
-import { LoadingOverlay } from "../components/LoadingOverlay";
-import { COMMON_TOGGLE_TOP } from "../utils/style";
 import { MainLayout } from "../wrappers/mainWrapper";
-import { ChartToggleBtn } from "../components/PopulationToggleBtn";
 
-// ... [styles remain same] ...
-const SCREEN_STYLE: React.CSSProperties = {
-  position: "absolute",
-  width: "100%",
-  height: "100%",
-  top: 0,
-  left: 0,
-  overflow: "hidden",
-  pointerEvents: "none",
-};
-
-const UI_CONTAINER_STYLE: React.CSSProperties = {
-  position: "relative",
-  width: "100%",
-  height: "100%",
-  pointerEvents: "none",
-};
-
-const INTERACTIVE_STYLE: React.CSSProperties = {
-  pointerEvents: "auto",
-};
-
-const TOGGLE_STYLE: React.CSSProperties = {
-  position: "absolute",
-  top: COMMON_TOGGLE_TOP,
-  left: "50%",
-  transform: "translateX(-50%)",
-  zIndex: 150,
-  pointerEvents: "auto",
-  display: "flex",
-};
-
-const TOGGLE_WRAPPER_STYLE: React.CSSProperties = {
-  backgroundColor: "rgba(19, 27, 40, 0.9)",
-  borderRadius: "30px",
-  padding: "4px",
-  border: "1px solid rgba(255, 255, 255, 0.15)",
-  display: "flex",
-  gap: "4px",
-  backdropFilter: "blur(10px)",
-  boxShadow: "0 4px 20px rgba(0, 0, 0, 0.4)",
-};
-
-const TOGGLE_BUTTON_STYLE = (active: boolean): React.CSSProperties => ({
-  padding: "8px 24px",
-  borderRadius: "24px",
-  border: "none",
-  background: active ? DOHA_FLAG_COLOR : "transparent",
-  color: active ? "#fff" : "#94a3b8",
-  fontWeight: 600,
-  fontSize: "14px",
-  cursor: "pointer",
-  transition: "all 0.3s ease",
-  outline: "none",
-});
 
 export const EstablishmentScreen = () => {
   const dispatch = useDispatch();
@@ -137,22 +78,20 @@ export const EstablishmentScreen = () => {
     if (!map || isTransitioning.current) return;
     isTransitioning.current = true;
     stopCinematicMode();
-    map.flyTo({ zoom: ZOOM_OUT_VAL, duration: 3000, essential: true });
+    
+    // Direct flyTo without zoom-out transition
+    map.flyTo({
+      center: [51.5348, 25.2867],
+      zoom: 10,
+      pitch: 60,
+      duration: 2000,
+      essential: true,
+    });
+    
     setTimeout(() => {
       onComplete();
-      setTimeout(() => {
-        map.flyTo({
-          center: [51.5348, 25.2867],
-          zoom: 10,
-          pitch: 60,
-          duration: 3000,
-          essential: true,
-        });
-        setTimeout(() => {
-          isTransitioning.current = false;
-        }, 3000);
-      }, 100);
-    }, 3000);
+      isTransitioning.current = false;
+    }, 2000);
   };
 
   // ... [Animation and Interaction Effects kept same] ...
@@ -487,7 +426,7 @@ export const EstablishmentScreen = () => {
       } catch (e) {
         console.error("Error loading data:", e);
       } finally {
-        setTimeout(() => dispatch(setLoading(false)), 500);
+        dispatch(setLoading(false));
       }
     };
     loadData();
@@ -917,11 +856,11 @@ export const EstablishmentScreen = () => {
   };
 
   const COMMON_CHIPS = [
-    "Population analysis by block in Doha",
-    "Analyze establishment distribution",
-    "Building distribution by type and status",
-    "Compare population between Doha and Al Daayen",
+    "Total number of establishments in Qatar",
+    "How many establishments are government-owned?",
+    "How many medium-sized establishments exist?",
   ];
+
   return (
     <MainLayout
       leftSideRaviChatData={{
@@ -964,30 +903,33 @@ export const EstablishmentScreen = () => {
         { item: selectedSectors, toggle: handleSectorToggle },
         ]
       }
+
+      zoneData={selectedZone}
+
     >
       <div style={{
         display: "flex",
         gap: 5,
         height: "100%",
         overflowY: "auto",
-        scrollbarWidth: "none",
+        // scrollbarWidth: "none",
         pointerEvents: "auto",
         zIndex: 100,
       }}>
 
         {panelData && isRightPanelOpen && (
-            <EstablishmentRightPanel
-              data={panelData}
-              selectedActivities={selectedActivities}
-              onActivityToggle={handleActivityToggle}
-              selectedSizeTypes={selectedSizeTypes}
-              onSizeTypeToggle={handleSizeTypeToggle}
-              selectedSectors={selectedSectors}
-              onSectorToggle={handleSectorToggle}
-              chatData={chatInfo}
-              onRecommendationClick={handleRecommendationClick}
-              onDataUpdate={handleDataUpdate}
-            />
+          <EstablishmentRightPanel
+            data={panelData}
+            selectedActivities={selectedActivities}
+            onActivityToggle={handleActivityToggle}
+            selectedSizeTypes={selectedSizeTypes}
+            onSizeTypeToggle={handleSizeTypeToggle}
+            selectedSectors={selectedSectors}
+            onSectorToggle={handleSectorToggle}
+            chatData={chatInfo}
+            onRecommendationClick={handleRecommendationClick}
+            onDataUpdate={handleDataUpdate}
+          />
         )}
       </div>
 

@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+
 export const getValidNumber = (value: any) => {
   if (value === "NaN" || Number.isNaN(value)) {
     return 0;
@@ -44,3 +46,24 @@ export const mapCall = (map: any, navigate: any, route: string, navigationState:
     navigate(route, { state: navigationState }),
   );
 }
+
+
+export const TypewriterText = ({ text }: { text: string }) => {
+  const [displayedText, setDisplayedText] = useState("");
+
+  useEffect(() => {
+    setDisplayedText("");
+    if (!text) return;
+
+    let i = 0;
+    const intervalId = setInterval(() => {
+      i++;
+      setDisplayedText(text.substring(0, i));
+      if (i >= text.length) clearInterval(intervalId);
+    }, 30); // Speed
+
+    return () => clearInterval(intervalId);
+  }, [text]);
+
+  return displayedText;
+};

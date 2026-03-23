@@ -96,10 +96,11 @@ const SELECTED_CARD_STYLE: React.CSSProperties = {
 };
 
 const CHART_TITLE_STYLE: React.CSSProperties = {
-  fontSize: "14px",
+  fontSize: "18px",
   fontWeight: "600",
   color: "#FF8C69",
   marginBottom: "8px",
+  fontFamily: "'Lusail', sans-serif",
 };
 
 const SECTION_HEADER_STYLE: React.CSSProperties = {
@@ -300,11 +301,21 @@ export const BuildingRightPanel: React.FC<Props> = ({
               marginRight: "6px",
             }}
           />
-          <div style={{ fontWeight: 500 }}>{item.name}</div>
+          <div style={{ fontWeight: 500, fontFamily: "'Lusail', sans-serif", fontSize: "12px" }}>{item.name}</div>
         </div>
         <div style={{ display: "flex", gap: "8px" }}>
-          <div style={{ fontWeight: 700 }}>{item.value.toLocaleString()}</div>
-          <div style={{ color: "#94a3b8", width: "25px", textAlign: "right" }}>
+          <div style={{ fontWeight: 700, fontFamily: "'Lusail', sans-serif", fontSize: "12px" }}>
+            {item.value.toLocaleString()}{" "}
+          </div>
+          <div
+            style={{
+              color: "#94a3b8",
+              width: "25px",
+              textAlign: "right",
+              fontFamily: "'Lusail', sans-serif",
+              fontSize: "12px"
+            }}
+          >
             {item.percent}
           </div>
         </div>
@@ -354,7 +365,7 @@ export const BuildingRightPanel: React.FC<Props> = ({
             }}
           >
             <span
-              style={{ fontSize: "12px", fontWeight: "700", color: "#fff" }}
+              style={{ fontFamily: "'Lusail', sans-serif", fontSize: "14px", fontWeight: "700", color: "#fff" }}
             >
               {title}
             </span>
@@ -398,7 +409,7 @@ export const BuildingRightPanel: React.FC<Props> = ({
     >
 
       {/* CHART 1: TYPE */}
-      <div className="glass-card">
+      <div id="chart-5" className="glass-card">
         <div style={CHART_TITLE_STYLE}>Distribution by Buildings Type</div>
         <div
           style={{
@@ -541,7 +552,7 @@ export const BuildingRightPanel: React.FC<Props> = ({
       </div>
 
       {/* CHART 2: STATUS */}
-      <div className="glass-card">
+      <div id="chart-6" className="glass-card">
         <div style={CHART_TITLE_STYLE}>Distribution by Building Status</div>
         <div
           style={{
@@ -597,7 +608,7 @@ export const BuildingRightPanel: React.FC<Props> = ({
       </div>
 
       {/* CHART 3: UTILITY */}
-      <div className="glass-card">
+      <div id="chart-7" className="glass-card">
         <div style={CHART_TITLE_STYLE}>
           Completed building by Connection
         </div>
@@ -651,13 +662,15 @@ export const BuildingRightPanel: React.FC<Props> = ({
                 fontWeight: 600,
               }}
             >
-              <div style={{ textAlign: "left", color: "#fff" }}>Type</div>
+              <div style={{ fontFamily: "'Lusail', sans-serif", fontSize: "10px", textAlign: "left", color: "#fff" }}>Type</div>
               <div
                 style={{
                   flex: 1,
                   width: "45px",
                   textAlign: "center",
                   color: "#fff",
+                  fontFamily: "'Lusail', sans-serif",
+                  fontSize: "10px",
                 }}
               >
                 Connected
@@ -667,6 +680,8 @@ export const BuildingRightPanel: React.FC<Props> = ({
                   width: "45px",
                   textAlign: "center",
                   color: "#fff",
+                  fontFamily: "'Lusail', sans-serif",
+                  fontSize: "10px",
                 }}
               >
                 Not connected
@@ -701,11 +716,11 @@ export const BuildingRightPanel: React.FC<Props> = ({
                         backgroundColor: item.fill,
                       }}
                     />
-                    <span style={{ color: "#fff", fontSize: "9px" }}>
+                    <span style={{ color: "#fff", fontFamily: "'Lusail', sans-serif", fontSize: "12px", }}>
                       {item.name}
                     </span>
                   </div>
-                  <div style={{ flex: 1, color: "#fff", fontWeight: 700 }}>
+                  <div style={{ flex: 1, color: "#fff", fontWeight: 700, fontFamily: "'Lusail', sans-serif", fontSize: "12px", }}>
                     {item.connected.toLocaleString()}
                   </div>
                   <div
@@ -713,6 +728,7 @@ export const BuildingRightPanel: React.FC<Props> = ({
                       width: "45px",
                       textAlign: "center",
                       color: "#e2e8f0",
+                      fontFamily: "'Lusail', sans-serif", fontSize: "12px",
                     }}
                   >
                     {item.notConnected.toLocaleString()}
@@ -730,6 +746,7 @@ export const BuildingRightPanel: React.FC<Props> = ({
                     marginBottom: "4px",
                     fontSize: "10px",
                     borderBottom: "1px solid rgba(255,255,255,0.05)",
+                    fontFamily: "'Lusail', sans-serif",
                   }}
                 >
                   <div
@@ -748,7 +765,7 @@ export const BuildingRightPanel: React.FC<Props> = ({
                         backgroundColor: item.fill,
                       }}
                     />
-                    <span style={{ color: "#fff", fontSize: "9px" }}>
+                    <span style={{ color: "#fff", fontSize: "9px", fontFamily: "'Lusail', sans-serif", }}>
                       {item.name}
                     </span>
                   </div>

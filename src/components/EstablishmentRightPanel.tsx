@@ -69,10 +69,11 @@ interface Props {
 
 // --- Styles ---
 const CHART_TITLE_STYLE: React.CSSProperties = {
-  fontSize: "14px",
+  fontSize: "18px",
   fontWeight: "600",
   color: "#FF8C69",
-  marginBottom: "8px",
+  marginBottom: "15px",
+  fontFamily: "'Lusail', sans-serif"
 };
 
 const SECTION_HEADER_STYLE: React.CSSProperties = {
@@ -324,6 +325,11 @@ export const EstablishmentRightPanel: React.FC<Props> = ({
     const isSelected = selectedActivities.includes(payload.value);
     const [isHovered, setIsHovered] = useState(false);
 
+    const text = payload.value;
+    const padding = 10;
+    const charWidth = 6; // approx width per character for fontSize 9
+    const rectWidth = text.length * charWidth + padding * 2;
+
     return (
       <g
         transform={`translate(${x},${y})`}
@@ -334,9 +340,9 @@ export const EstablishmentRightPanel: React.FC<Props> = ({
       >
         {(isSelected || isHovered) && (
           <rect
-            x={-140} // Adjusted for wider labels
+            x={-rectWidth}
             y={-10}
-            width={145}
+            width={rectWidth}
             height={20}
             rx={10}
             fill={
@@ -346,16 +352,18 @@ export const EstablishmentRightPanel: React.FC<Props> = ({
             strokeWidth={1}
           />
         )}
+
         <text
-          x={0}
+          x={-10}
           y={0}
           dy={3}
           textAnchor="end"
           fill={isSelected ? "#FF8C69" : "#fff"}
-          fontSize={9}
+          fontSize={12}
           fontWeight={isSelected ? 700 : 500}
+          fontFamily="'Lusail', sans-serif"
         >
-          {payload.value}
+          {text}
         </text>
       </g>
     );
@@ -363,41 +371,39 @@ export const EstablishmentRightPanel: React.FC<Props> = ({
 
   // Custom Tick for X-Axis Selection (Chart 2)
   const SelectableXAxisTick = ({ x, y, payload }: any) => {
-    const isSelected = selectedSectors.includes(payload.value); // Use selectedSectors for Chart 2
+    const isSelected = selectedSectors.includes(payload.value);
     const [isHovered, setIsHovered] = useState(false);
 
     return (
       <g
-        transform={`translate(${x},${y})`}
+        transform={`translate(${x},${y}) rotate(-15)`}
         style={{ cursor: "pointer" }}
         onClick={() => onSectorToggle && onSectorToggle(payload.value)}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
       >
-        {(isSelected || isHovered) && (
-          <rect
-            x={-30}
-            y={0}
-            width={60}
-            height={20}
-            rx={10}
-            fill={
-              isSelected ? "rgba(255, 140, 105, 0.2)" : DOHA_FLAG_COLOR_RGBA_06
-            }
-            stroke={isSelected ? "#FF8C69" : DOHA_FLAG_COLOR}
-            strokeWidth={1}
-            transform="rotate(-15)"
-          />
-        )}
+        <rect
+          x={-35}
+          y={2}
+          width={70}
+          height={20}
+          rx={10}
+          fill={
+            isSelected ? "rgba(255, 140, 105, 0.2)" : DOHA_FLAG_COLOR_RGBA_06
+          }
+          stroke={isSelected ? "#FF8C69" : DOHA_FLAG_COLOR}
+          strokeWidth={1}
+          opacity={isSelected || isHovered ? 1 : 0}
+        />
+
         <text
           x={0}
-          y={0}
-          dy={15}
-          textAnchor="end"
-          fill={isSelected ? "#FF8C69" : "#fff"}
-          fontSize={9}
+          y={15}
+          textAnchor="middle"
+          fill={isSelected ? "#FF8C69" : "#ffffff"}
+          fontSize={12}
           fontWeight={isSelected ? 700 : 500}
-          transform="rotate(-15)"
+          fontFamily="'Lusail', sans-serif"
         >
           {payload.value.length > 15
             ? payload.value.substring(0, 15) + "..."
@@ -485,6 +491,7 @@ export const EstablishmentRightPanel: React.FC<Props> = ({
           display: "flex",
           alignItems: "center",
           fontSize: "10px",
+          fontFamily: "'Lusail', sans-serif",
           color: "#e2e8f0",
           justifyContent: "space-between",
           marginBottom: "3px",
@@ -509,11 +516,11 @@ export const EstablishmentRightPanel: React.FC<Props> = ({
               marginRight: "6px",
             }}
           />
-          <div style={{ fontWeight: 500 }}>{item.name}</div>
+          <div style={{ fontWeight: 500, fontFamily: "'Lusail', sans-serif", fontSize: "12px" }}>{item.name}</div>
         </div>
         <div style={{ display: "flex", gap: "8px" }}>
-          <div style={{ fontWeight: 700 }}>{item.value.toLocaleString()}</div>
-          <div style={{ color: "#94a3b8", width: "25px", textAlign: "right" }}>
+          <div style={{ fontWeight: 700, fontFamily: "'Lusail', sans-serif", fontSize: "12px" }}>{item.value.toLocaleString()}</div>
+          <div style={{ color: "#94a3b8", width: "25px", textAlign: "right", fontFamily: "'Lusail', sans-serif", fontSize: "12px" }}>
             {item.percent}
           </div>
         </div>
@@ -535,7 +542,7 @@ export const EstablishmentRightPanel: React.FC<Props> = ({
           }}
         >
           {/* CHART 1: Sector Distribution (REVERTED TO HORIZONTAL + NESTED) */}
-          <div className="glass-card">
+          <div id="chart-11" className="glass-card">
             <div style={CHART_TITLE_STYLE}>
               Distribution by Economic Activity
             </div>
@@ -625,7 +632,7 @@ export const EstablishmentRightPanel: React.FC<Props> = ({
                   }}
                 ></div>
                 <span
-                  style={{ fontSize: "10px", fontWeight: 600, color: "#fff" }}
+                  style={{ fontSize: "10px", fontWeight: 600, color: "#fff", fontFamily: "'Lusail', sans-serif", }}
                 >
                   2025
                 </span>
@@ -642,7 +649,7 @@ export const EstablishmentRightPanel: React.FC<Props> = ({
                   }}
                 ></div>
                 <span
-                  style={{ fontSize: "10px", fontWeight: 600, color: "#fff" }}
+                  style={{ fontSize: "10px", fontWeight: 600, color: "#fff", fontFamily: "'Lusail', sans-serif", }}
                 >
                   2020
                 </span>
@@ -651,7 +658,7 @@ export const EstablishmentRightPanel: React.FC<Props> = ({
           </div>
 
           {/* CHART 2: Type Distribution (Composed Chart) */}
-          <div className="glass-card">
+          <div id="chart-12" className="glass-card">
             <div style={CHART_TITLE_STYLE}>
               Distribution by Sector and Employees
             </div>
@@ -723,6 +730,7 @@ export const EstablishmentRightPanel: React.FC<Props> = ({
                       color: "#fff",
                       fontSize: "10px",
                       borderRadius: "8px",
+                      fontFamily: "'Lusail', sans-serif",
                     }}
                   />
 
@@ -787,6 +795,7 @@ export const EstablishmentRightPanel: React.FC<Props> = ({
                   gridTemplateColumns: "1fr 1fr",
                   gap: "10px",
                   fontSize: "10px",
+                  fontFamily: "'Lusail', sans-serif",
                 }}
               >
                 {/* 2025 Legend */}
@@ -919,7 +928,7 @@ export const EstablishmentRightPanel: React.FC<Props> = ({
           </div>
 
           {/* CHART 3: Establishment Size (Layered Donut - Interactive) */}
-          <div className="glass-card">
+          <div id="chart-13" className="glass-card">
             <div style={CHART_TITLE_STYLE}>
               Distribution by Establishment Size
             </div>
@@ -1007,6 +1016,7 @@ export const EstablishmentRightPanel: React.FC<Props> = ({
                         color: "#fff",
                         fontSize: "10px",
                         borderRadius: "8px",
+                        fontFamily: "'Lusail', sans-serif",
                       }}
                       itemStyle={{ color: "#fff" }}
                       // @ts-ignore
@@ -1025,10 +1035,10 @@ export const EstablishmentRightPanel: React.FC<Props> = ({
                     lineHeight: "1.1",
                   }}
                 >
-                  <div style={{ fontSize: "12px", fontWeight: "700" }}>
+                  <div style={{ fontSize: "12px", fontWeight: "700", fontFamily: "'Lusail', sans-serif" }}>
                     {totalEstablishments2025.toLocaleString()}
                   </div>
-                  <div style={{ fontSize: "9px", fontWeight: "500" }}>Est.</div>
+                  <div style={{ fontSize: "10px", fontWeight: "500", fontFamily: "'Lusail', sans-serif" }}>Est.</div>
                 </div>
               </div>
 

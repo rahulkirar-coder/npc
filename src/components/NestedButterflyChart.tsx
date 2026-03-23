@@ -120,7 +120,8 @@ export const NestedButterflyChart: React.FC<NestedButterflyChartProps> = ({
           gridTemplateColumns: "1fr 85px 1fr",
           alignItems: "center",
           marginBottom: "8px",
-          fontSize: "11px",
+          fontSize: "12px",
+          fontFamily: "'Lusail', sans-serif",
           cursor: isInteractive ? "pointer" : "default",
           padding: "6px 8px",
           borderRadius: "8px",
@@ -164,11 +165,11 @@ export const NestedButterflyChart: React.FC<NestedButterflyChartProps> = ({
               {malePercStr !== "0%" && malePercStr}
             </span> */}
 
-            <span style={{ color: "#fff", fontWeight: 600 }}>
+            <span style={{ color: "#fff", fontWeight: 600,fontFamily: "'Lusail', sans-serif", }}>
               {maleValue > 0 && maleValue}
             </span>
 
-            <span style={{ color: "#94a3b8", fontSize: "9px" }}>
+            <span style={{ color: "#94a3b8", fontSize: "9px",fontFamily: "'Lusail', sans-serif", }}>
               {malePercent > 0 && malePercStr}
             </span>
           </div>
@@ -220,7 +221,8 @@ export const NestedButterflyChart: React.FC<NestedButterflyChartProps> = ({
             textAlign: "center",
             whiteSpace: "pre-wrap",
             lineHeight: "1.2",
-            fontSize: "10px",
+            fontSize: "12px",
+            fontFamily: "'Lusail', sans-serif",
           }}
         >
           {row.name}
@@ -282,7 +284,7 @@ export const NestedButterflyChart: React.FC<NestedButterflyChartProps> = ({
             }}
           >
             <span style={{ color: "#fff", fontWeight: 600 }}>
-              {femaleValue  > 0 && femaleValue}
+              {femaleValue > 0 && femaleValue}
             </span>
             <span style={{ color: "#94a3b8", fontSize: "9px" }}>
               {femalePercent > 0 && femalePercStr}

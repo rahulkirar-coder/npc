@@ -27,8 +27,8 @@ export const FilterTags: React.FC<FilterTagsProps> = ({ items, onToggle }) => {
             style={{
               width: "10px",
               height: "10px",
-              borderRadius: "50%",
-              background: DOHA_FLAG_COLOR,
+              borderRadius: "25%",
+              background: "#E0C88F",
             }}
           />
 
@@ -37,6 +37,7 @@ export const FilterTags: React.FC<FilterTagsProps> = ({ items, onToggle }) => {
               fontSize: "12px",
               margin: 0,
               padding: 0,
+              fontFamily: "'Lusail', sans-serif",
             }}
           >
             {item}

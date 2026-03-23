@@ -10,12 +10,12 @@ import {
 
 // ... [Styles and Constants] ...
 const CHART_TITLE_STYLE: React.CSSProperties = {
-    fontSize: "14px",
+    fontSize: "18px",
     fontWeight: "600",
     color: "#FF8C69",
     marginBottom: "5px",
+    fontFamily: "'Lusail', sans-serif",
 };
-
 
 interface RightPanelProps {
     data: any;
@@ -267,77 +267,77 @@ export const RightPanel: React.FC<RightPanelProps> = ({
     }, [data]);
 
     return (
+        <div
+            style={{
+                width: "100%",
+                height: "100%",
+                display: "flex",
+                flexDirection: "column",
+                gap: "15px"
+            }}
+        >
+
+            {/* --- CHART 1: Age Distribution --- */}
+            <div id="chart-1" className="glass-card">
+                <div style={CHART_TITLE_STYLE}>Distribution by Age & Gender</div>
                 <div
-                    style={{
-                        width: "100%",
-                        height: "100%",
-                        display: "flex",
-                        flexDirection: "column",
-                        gap: "15px"
-                    }}
+                    style={{ width: "100%", maxHeight: "300px", overflowY: "auto" }}
+                    className="hide-scroll"
                 >
-
-                    {/* --- CHART 1: Age Distribution --- */}
-                    <div className="glass-card">
-                        <div style={CHART_TITLE_STYLE}>Distribution by Age & Gender</div>
-                        <div
-                            style={{ width: "100%", maxHeight: "300px", overflowY: "auto" }}
-                            className="hide-scroll"
-                        >
-                            <NestedButterflyChart
-                                data={ageChartData}
-                                maxVal={ageMax}
-                                selectedItems={selectedAgeGroups}
-                                onItemToggle={onAgeGroupToggle}
-                                showComparison={yearMode === "compare"}
-                            />
-                        </div>
-                        {/* <LegendTable type="simple" /> */}
-                    </div>
-
-                    {/* --- CHART 2: Nationality Distribution --- */}
-                    <div className="glass-card">
-                        <div style={CHART_TITLE_STYLE}>
-                            Distribution by Nationality & Gender
-                        </div>
-                        <NestedButterflyChart
-                            data={nationalityChartData}
-                            maxVal={nationalityMax}
-                            selectedItems={selectedNationalities} // Added Selection
-                            onItemToggle={onNationalityToggle} // Added Handler
-                            showComparison={yearMode === "compare"}
-                        />
-                        {/* <LegendTable type="simple" /> */}
-                    </div>
-
-                    {/* --- CHART 3: MARITAL --- */}
-                    <div className="glass-card">
-                        <div style={CHART_TITLE_STYLE}>
-                            Distribution by Marital Status & Gender
-                        </div>
-                        <NestedButterflyChart
-                            data={maritalChartData}
-                            maxVal={maritalMax}
-                            selectedItems={selectedMaritalStatus}
-                            onItemToggle={onMaritalStatusToggle}
-                            showComparison={yearMode === "compare"}
-                        />
-                        {/* <LegendTable type="simple" /> */}
-                    </div>
-
-                    {/* --- CHART 4: EDUCATION (Converted to Nested Butterfly) --- */}
-                    <div className="glass-card">
-                        <div style={CHART_TITLE_STYLE}>
-                            Distribution by Gender & Education (15+ age group)
-                        </div>
-                        <NestedButterflyChart
-                            data={educationChartData}
-                            maxVal={educationMax}
-                            selectedItems={selectedEducation}
-                            onItemToggle={onEducationToggle}
-                            showComparison={yearMode === "compare"}
-                        />
-                    </div>
+                    <NestedButterflyChart
+                        data={ageChartData}
+                        maxVal={ageMax}
+                        selectedItems={selectedAgeGroups}
+                        onItemToggle={onAgeGroupToggle}
+                        showComparison={yearMode === "compare"}
+                    />
                 </div>
+                {/* <LegendTable type="simple" /> */}
+            </div>
+
+            {/* --- CHART 2: Nationality Distribution --- */}
+            <div id="chart-2" className="glass-card">
+                <div style={CHART_TITLE_STYLE}>
+                    Distribution by Nationality & Gender
+                </div>
+                <NestedButterflyChart
+                    data={nationalityChartData}
+                    maxVal={nationalityMax}
+                    selectedItems={selectedNationalities} // Added Selection
+                    onItemToggle={onNationalityToggle} // Added Handler
+                    showComparison={yearMode === "compare"}
+                />
+                {/* <LegendTable type="simple" /> */}
+            </div>
+
+            {/* --- CHART 3: MARITAL --- */}
+            <div id="chart-3" className="glass-card">
+                <div style={CHART_TITLE_STYLE}>
+                    Distribution by Marital Status & Gender
+                </div>
+                <NestedButterflyChart
+                    data={maritalChartData}
+                    maxVal={maritalMax}
+                    selectedItems={selectedMaritalStatus}
+                    onItemToggle={onMaritalStatusToggle}
+                    showComparison={yearMode === "compare"}
+                />
+                {/* <LegendTable type="simple" /> */}
+            </div>
+
+            {/* --- CHART 4: EDUCATION (Converted to Nested Butterfly) --- */}
+            <div id="chart-4" className="glass-card">
+                <div style={CHART_TITLE_STYLE}>
+                    Distribution by Gender & Education (15+ age group)
+                </div>
+                <NestedButterflyChart
+                    data={educationChartData}
+                    maxVal={educationMax}
+                    selectedItems={selectedEducation}
+                    onItemToggle={onEducationToggle}
+                    showComparison={yearMode === "compare"}
+                />
+            </div>
+        </div>
     );
 };

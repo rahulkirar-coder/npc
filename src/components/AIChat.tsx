@@ -5,9 +5,14 @@ import { BASE_URL } from "../util";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useMap } from "react-map-gl";
 import { useDispatch } from "react-redux";
-import { setLoading,setIsLocalLoading } from "../state/appReducer";
+import { setLoading, setIsLocalLoading } from "../state/appReducer";
 import { getRouteFromGraphScreen, mapCall } from "../utils/commonFunction";
 import { apiMethod } from "../api";
+
+import { v4 as uuidv4 } from 'uuid';
+import html2canvas from "html2canvas";
+
+
 
 // --- Styles ---
 const INPUT_BAR_STYLE: React.CSSProperties = {
@@ -34,7 +39,7 @@ const INPUT_FIELD_STYLE: React.CSSProperties = {
   flex: 1,
   fontSize: "14px",
   outline: "none",
-  fontFamily: "Inter, sans-serif",
+  fontFamily: "'Lusail', sans-serif",
   zIndex: 10,
 };
 
@@ -161,6 +166,170 @@ export const BottomInputPanel: React.FC<BottomInputPanelProps> = ({
     }
   };
 
+  const htmlToCanvasBlob = async () => {
+    try {
+      console.log("2 htmlToCanvasBlob", "===@@@");
+      const root = document.getElementById("dashboard-root");
+      if (!root) return null;
+
+      const canvas = await html2canvas(root, {
+        useCORS: true,
+        backgroundColor: null,
+        scale: 2,
+        logging: false
+      });
+
+      return new Promise((resolve) => {
+        canvas.toBlob((blob) => {
+          resolve(blob);
+        }, "image/png");
+      });
+
+    } catch (err) {
+      console.error("Canvas generation failed:", err);
+      return null;
+    }
+  };
+
+  const chartsToBlobs = async () => {
+    try {
+      const pathname = location.pathname;
+
+      // Define chart IDs for each route
+      const chartIdsByRoute = {
+        "/population": ["chart-1", "chart-2", "chart-3", "chart-4"],
+        "/building": ["chart-5", "chart-6", "chart-7"],
+        "/employment": ["chart-8", "chart-9", "chart-10"],
+        "/establishment": ["chart-11", "chart-12", "chart-13"],
+        "/household": ["chart-14", "chart-15", "chart-16"],
+      };
+
+      // Get chart IDs for current route, fallback to population if route not found
+      const chartIds = chartIdsByRoute[pathname as keyof typeof chartIdsByRoute] || chartIdsByRoute["/population"];
+
+      // Map each ID to a promise that returns a Blob
+      const blobPromises = chartIds.map(async (id) => {
+        const el = document.getElementById(id);
+        if (!el) return null;
+
+        // Wait for render stability
+        await new Promise((res) => setTimeout(res, 200));
+
+        const canvas = await html2canvas(el, {
+          useCORS: true,
+          scale: 2,
+          backgroundColor: "#000000",
+        });
+
+        return new Promise((resolve) => {
+          canvas.toBlob((blob) => {
+            resolve({ id, blob });
+          }, "image/png");
+        });
+      });
+
+      // Wait for all canvases to be converted to blobs
+      const results = await Promise.all(blobPromises);
+
+      // Filter out any null values (if an element wasn't found)
+      return results.filter(result => result !== null);
+
+    } catch (err) {
+      console.error("Generating chart blobs failed:", err);
+      return [];
+    }
+  };
+
+  const extractBaseUrl = (url: string) => {
+    console.log("4 extractBaseUrl", "===@@@");
+    const parsed = new URL(url);
+    return `${parsed.origin}${parsed.pathname}`;
+  };
+
+  const uploadImageToBlob = async (sasUrl: string, file: any) => {
+    try {
+      console.log("3 uploadImageToBlob", sasUrl, file, "===@@@");
+      const response = await fetch(sasUrl, {
+        method: "PUT",
+        headers: {
+          "x-ms-blob-type": "BlockBlob",
+          "Content-Type": "image/png",
+        },
+        body: file,
+      });
+
+      if (!response.ok) {
+        throw new Error("Upload failed");
+      }
+
+      return extractBaseUrl(sasUrl);
+
+    } catch (error) {
+      console.error("Upload error:", error);
+    }
+  };
+
+  const saveHistorySnapshot = async (imageUrl: string, chatId: string) => {
+    try {
+      const response = await apiMethod.queryHistorySnapshot({ link: imageUrl, chatId });
+      if (response?.status !== 200) return;
+      console.log("History snapshot saved", response?.data);
+    } catch (error) {
+      console.error("Save history snapshot error:", error);
+    }
+  };
+
+  const getUrlAfterChat = async (chatId: string) => {
+    try {
+      // 1. Generate all blobs in parallel
+      const [mainImageBlob, chartBlobs] = await Promise.all([
+        htmlToCanvasBlob(),
+        chartsToBlobs()
+      ]);
+
+      if (!mainImageBlob) return;
+
+      // 2. Prepare all blobs for uploading (Main + Charts)
+      const allFilesToUpload = [
+        { blob: mainImageBlob, name: "main" },
+        ...chartBlobs.map((c: any) => ({ blob: c.blob, name: c.id }))
+      ];
+
+      // 3. Upload them one by one (or in parallel) and collect URLs
+      const uploadedUrls: string[] = [];
+
+      for (const file of allFilesToUpload) {
+        const uuid = `${uuidv4()}-${file.name}`;
+
+        // Get a fresh SAS URL for each specific upload
+        const response = await apiMethod.uploadURL(uuid);
+
+        if (response?.status === 200) {
+          const sasUrl = response.data.uploadUrl;
+          const imageUrl = await uploadImageToBlob(sasUrl, file.blob);
+
+          if (imageUrl) {
+            uploadedUrls.push(imageUrl);
+          }
+        }
+      }
+
+      // 4. Join all URLs into one string separated by commas
+      // Result: "url1, url2, url3, url4, url5"
+      const finalCommaSeparatedLinks = uploadedUrls.join(", ");
+
+      console.log("Final consolidated links:", finalCommaSeparatedLinks);
+
+      // 5. Save everything in one go
+      if (uploadedUrls.length > 0) {
+        await saveHistorySnapshot(finalCommaSeparatedLinks, chatId);
+      }
+
+    } catch (error) {
+      console.error("Process failed:", error);
+    }
+  };
+
   const handleSubmit = async (overrideText?: string) => {
     const queryText = overrideText || inputValue;
     if (!queryText.trim()) return;
@@ -179,7 +348,11 @@ export const BottomInputPanel: React.FC<BottomInputPanelProps> = ({
         const data = json?.ouptput;
         setInputValue("");
 
+        console.log(json?.chatId, "===@@@")
+
         localStorage.setItem("sessionID", json?.sessionId);
+
+        getUrlAfterChat(json?.chatId)
 
         const isGeneric = json.genericQuery;
         // Prioritize summary (markdown), fallback to txt
@@ -197,6 +370,7 @@ export const BottomInputPanel: React.FC<BottomInputPanelProps> = ({
             summary: summaryText,
             question: data?.query,
             recommendations: recommendations,
+            chatID: json?.chatId
           };
 
           // If on a screen that accepts updates, update it
@@ -219,6 +393,7 @@ export const BottomInputPanel: React.FC<BottomInputPanelProps> = ({
               summary: summaryText, // Updated to use summary
               question: data.query, // Extracted query text from API response
               recommendations: recommendations,
+              chatID: json?.chatId
             };
 
             // Check if we are already on this screen
@@ -276,25 +451,30 @@ export const BottomInputPanel: React.FC<BottomInputPanelProps> = ({
     ...(chips || []).map((c) => ({ question: c, screen: "" })),
     ...apiQuestions,
   ];
+
   const uniqueChips = chipsToDisplay
     .filter((v, i, a) => a.findIndex((t) => t.question === v.question) === i)
     .slice(0, 6);
 
+  const notCity = window.location.pathname !== "/city";
+
   return (
     <div
       className={
-        window.location.pathname !== "/city"
+        notCity
           ? ""
           : "bottom-middle-panel"
       }
-      style={window.location.pathname !== "/city" ? { width: "100%" } : { width: "400px" }}
+      style={notCity ? { width: "100%" } : { width: "400px" }}
     >
-      <div className="chips-container" style={{ width: window.location.pathname !== "/city" ? "100%" : "800px" }}>
+      
+      <div className="chips-container" style={{ width: notCity ? "100%" : "800px" }}>
         {uniqueChips.map((chip, index) => (
           <div
             key={index}
             className="action-chip"
             onClick={() => handleChipClick(chip.question, chip.screen)}
+            style={notCity ? { width: "100%" } : { width: "" }}
           >
             {chip.question}
           </div>

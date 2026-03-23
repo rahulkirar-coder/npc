@@ -294,7 +294,8 @@ _pointerDownHandler = function _pointerDownHandler() {
   endColor: "red",
   indent: 0,
   fontSize: "16px",
-  fontWeight: "normal"
+  fontWeight: "normal",
+  fontFamily: "'Lusail', sans-serif",
 },
     _defaults = {
   toggleActions: "play",

@@ -15,6 +15,7 @@ const BUTTON_STYLE: React.CSSProperties = {
   display: "flex",
   alignItems: "center",
   gap: "10px",
+  fontFamily: "'Lusail', sans-serif",
 };
 
 export const NotFound: React.FC = () => {
@@ -62,23 +63,26 @@ const styles: { [key: string]: React.CSSProperties } = {
     alignItems: "center",
     background: "#f8f9fa",
     textAlign: "center",
-    fontFamily: "Arial",
+    fontFamily: "'Lusail', sans-serif",
   },
   code: {
     fontSize: "120px",
     margin: 0,
     color: "#C9A55C",
+    fontFamily: "'Lusail', sans-serif",
   },
   title: {
     fontSize: "32px",
     margin: "10px 0",
- color: "#C9A55C",
+    color: "#C9A55C",
+    fontFamily: "'Lusail', sans-serif",
   },
   text: {
     fontSize: "16px",
     marginBottom: "30px",
     color: "#666",
     maxWidth: "400px",
+    fontFamily: "'Lusail', sans-serif",
   },
 };
 

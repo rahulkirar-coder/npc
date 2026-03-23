@@ -75,6 +75,7 @@ const TOGGLE_BUTTON_STYLE = (active: boolean): React.CSSProperties => ({
   cursor: "pointer",
   transition: "all 0.3s ease",
   outline: "none",
+  fontFamily: "'Lusail', sans-serif",
 });
 
 const FOOTER_WRAPPER_STYLE: React.CSSProperties = {
@@ -158,22 +159,20 @@ export const HouseholdScreen = () => {
     if (!map || isTransitioning.current) return;
     isTransitioning.current = true;
     stopCinematicMode();
-    map.flyTo({ zoom: ZOOM_OUT_VAL, duration: 3000, essential: true });
+    
+    // Direct flyTo without zoom-out transition
+    map.flyTo({
+      center: [51.5348, 25.2867],
+      zoom: 10,
+      pitch: 60,
+      duration: 2000,
+      essential: true,
+    });
+    
     setTimeout(() => {
       onComplete();
-      setTimeout(() => {
-        map.flyTo({
-          center: [51.5348, 25.2867],
-          zoom: 10,
-          pitch: 60,
-          duration: 3000,
-          essential: true,
-        });
-        setTimeout(() => {
-          isTransitioning.current = false;
-        }, 3000);
-      }, 100);
-    }, 3000);
+      isTransitioning.current = false;
+    }, 2000);
   };
 
   // ... [Effects for interaction/animation kept same] ...
@@ -416,7 +415,7 @@ export const HouseholdScreen = () => {
       } catch (e) {
         console.error("Error loading household data:", e);
       } finally {
-        setTimeout(() => dispatch(setLoading(false)), 500);
+        dispatch(setLoading(false));
       }
     };
     loadData();
@@ -902,10 +901,9 @@ export const HouseholdScreen = () => {
   };
 
   const COMMON_CHIPS = [
-    "Population analysis by block in Doha",
-    "Analyze establishment distribution",
-    "Building distribution by type and status",
-    "Compare population between Doha and Al Daayen",
+    "Total number of households in Qatar",
+    "Total number of Qatari households",
+    "Total number of non-Qatari households"
   ];
 
   return (
@@ -949,13 +947,16 @@ export const HouseholdScreen = () => {
         { item: selectedGenders, toggle: handleGenderToggle },
         { item: selectedMunicipalities, toggle: handleMunicipalityToggle },
       ]}
+
+      zoneData={selectedZone}
+
     >
       <div style={{
         display: "flex",
         gap: 5,
         height: "100%",
         overflowY: "auto",
-        scrollbarWidth: "none",
+        // scrollbarWidth: "none",
         zIndex: 100,
         pointerEvents: "auto",
       }}>

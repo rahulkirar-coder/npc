@@ -9,86 +9,11 @@ import {
   BLOCK_LAYER_COLOR,
   HOVER_COLOR,
   parseRobustCSV,
-  ZOOM_OUT_VAL,
-  DOHA_FLAG_COLOR,
+  ZOOM_OUT_VAL
 } from "../util";
-import { LoadingOverlay } from "../components/LoadingOverlay";
 import { useLocation, useNavigate } from "react-router-dom";
 import { MainLayout } from "../wrappers/mainWrapper";
-import { ChartToggleBtn } from "../components/PopulationToggleBtn";
-import { FilterTags } from "../components/atoms";
 
-// ... [STYLES KEPT SAME] ...
-const SCREEN_STYLE: React.CSSProperties = {
-  position: "absolute",
-  width: "100%",
-  height: "100%",
-  top: 0,
-  left: 0,
-  overflow: "hidden",
-  pointerEvents: "none",
-};
-
-const UI_CONTAINER_STYLE: React.CSSProperties = {
-  position: "relative",
-  width: "100%",
-  height: "100%",
-  pointerEvents: "none",
-};
-
-const INTERACTIVE_STYLE: React.CSSProperties = {
-  pointerEvents: "auto",
-};
-
-const TOGGLE_STYLE: React.CSSProperties = {
-  position: "absolute",
-  top: "20px",
-  left: "50%",
-  transform: "translateX(-50%)",
-  zIndex: 150,
-  pointerEvents: "auto",
-  display: "flex",
-};
-
-const TOGGLE_WRAPPER_STYLE: React.CSSProperties = {
-  backgroundColor: "rgba(19, 27, 40, 0.9)",
-  borderRadius: "30px",
-  padding: "4px",
-  border: "1px solid rgba(255, 255, 255, 0.15)",
-  display: "flex",
-  gap: "4px",
-  backdropFilter: "blur(10px)",
-  boxShadow: "0 4px 20px rgba(0, 0, 0, 0.4)",
-};
-
-const TOGGLE_BUTTON_STYLE = (active: boolean): React.CSSProperties => ({
-  padding: "8px 24px",
-  borderRadius: "24px",
-  border: "none",
-  background: active ? DOHA_FLAG_COLOR : "transparent",
-  color: active ? "#fff" : "#94a3b8",
-  fontWeight: 600,
-  fontSize: "14px",
-  cursor: "pointer",
-  transition: "all 0.3s ease",
-  outline: "none",
-});
-
-const FOOTER_WRAPPER_STYLE: React.CSSProperties = {
-  position: "absolute",
-  bottom: "0px",
-  left: "0px",
-  width: "100%",
-  pointerEvents: "none",
-  display: "flex",
-  justifyContent: "center",
-  zIndex: 100,
-};
-
-const FOOTER_POINTER_STYLE: React.CSSProperties = {
-  pointerEvents: "auto",
-  marginBottom: "30px",
-};
 
 // --- Helper: Parse WKT Polygon with Z to GeoJSON & Height ---
 const parseBuildingGeometry = (
@@ -200,22 +125,20 @@ export const BuildingScreen = () => {
     if (!map || isTransitioning.current) return;
     isTransitioning.current = true;
     stopCinematicMode();
-    map.flyTo({ zoom: ZOOM_OUT_VAL, duration: 3000, essential: true });
+    
+    // Direct flyTo without zoom-out transition
+    map.flyTo({
+      center: [51.5348, 25.2867],
+      zoom: 10,
+      pitch: 60,
+      duration: 2000,
+      essential: true,
+    });
+    
     setTimeout(() => {
       onComplete();
-      setTimeout(() => {
-        map.flyTo({
-          center: [51.52, 25.29],
-          zoom: 10,
-          pitch: 55,
-          duration: 3000,
-          essential: true,
-        });
-        setTimeout(() => {
-          isTransitioning.current = false;
-        }, 3000);
-      }, 100);
-    }, 3000);
+      isTransitioning.current = false;
+    }, 2000);
   };
 
   // ... [Effects for interaction/animation kept same] ...
@@ -665,7 +588,7 @@ export const BuildingScreen = () => {
       } catch (e) {
         console.error("Error loading building data:", e);
       } finally {
-        setTimeout(() => dispatch(setLoading(false)), 500);
+        dispatch(setLoading(false));
       }
     };
     loadData();
@@ -1164,10 +1087,10 @@ export const BuildingScreen = () => {
   };
 
   const COMMON_CHIPS = [
-    "Population analysis by block in Doha",
-    "Analyze establishment distribution",
-    "Building distribution by type and status",
-    "Compare population between Doha and Al Daayen",
+    "Total number of buildings in Qatar",
+    "How many buildings are under demolition ?",
+    "How many buildings are currently under construction ?",
+    "How many buildings are connected to water services ?"
   ];
 
   return (
@@ -1218,6 +1141,8 @@ export const BuildingScreen = () => {
         { item: selectedTypes, toggle: handleTypeToggle },
         { item: selectedTypes, toggle: handleTypeToggle }
         ]}
+        
+      zoneData={selectedZone}
     >
 
       <div style={{
@@ -1225,7 +1150,7 @@ export const BuildingScreen = () => {
         gap: 5,
         height: "100%",
         overflowY: "auto",
-        scrollbarWidth: "none",
+        // scrollbarWidth: "none",
         zIndex: 100,
         pointerEvents: "auto",
       }}>

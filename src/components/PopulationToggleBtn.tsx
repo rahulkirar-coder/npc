@@ -1,7 +1,7 @@
 import React from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { toggleRightPanel, type AppState } from "../state/appReducer";
-import { BarChart2, ChevronDown,ChevronLeft,ChevronRight } from "lucide-react"; // Changed chevron direction conceptually
+import { ChevronLeft,ChevronRight } from "lucide-react"; // Changed chevron direction conceptually
 
 const BUTTON_STYLE: React.CSSProperties = {
   width: "30px",

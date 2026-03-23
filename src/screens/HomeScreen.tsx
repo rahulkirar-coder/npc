@@ -20,23 +20,25 @@ const PEARL_STYLE: React.CSSProperties = {
 
 const TITLE_STYLE: React.CSSProperties = {
   color: "#fff",
-  fontSize: "36px",
+  fontSize: "38px",
   fontWeight: "600",
   marginBottom: "10px",
   letterSpacing: "0.5px",
   opacity: 0,
   animation: FADE_IN_UP,
   animationDelay: "0.2s",
+  fontFamily: "'Lusail', sans-serif",
 };
 
 const DESC_STYLE: React.CSSProperties = {
   color: "#FFF",
-  fontSize: "20px",
+  fontSize: "22px",
   fontWeight: "400",
   marginBottom: "40px",
   opacity: 0,
   animation: FADE_IN_UP,
   animationDelay: "0.4s",
+  fontFamily: "'Lusail', sans-serif",
 };
 
 const BUTTON_WRAPPER_STYLE: React.CSSProperties = {
@@ -52,7 +54,7 @@ const BUTTON_STYLE: React.CSSProperties = {
   padding: "16px 32px", // Larger padding for the pill shape
   borderRadius: "50px",
   border: "none",
-  fontSize: "18px",
+  fontSize: "20px",
   fontWeight: "600",
   cursor: "pointer",
   transition: "transform 0.2s ease, box-shadow 0.2s ease",
@@ -61,6 +63,7 @@ const BUTTON_STYLE: React.CSSProperties = {
   display: "flex",
   alignItems: "center",
   gap: "10px",
+  fontFamily: "'Lusail', sans-serif",
 };
 
 const WAVE_CONTAINER_STYLE: React.CSSProperties = {
@@ -110,7 +113,7 @@ export const HomeScreen = () => {
         <h1 style={TITLE_STYLE}>Qatar Census 2025</h1>
         <p style={DESC_STYLE}>
           Welcome to Qatar Census 2025. I am Rawi. I see you are connecting from
-          <span style={{ color: "#C9A55C" }}> Doha</span>. Shall we explore how
+          <span style={{ color: "#C9A55C", }}> Doha</span>. Shall we explore how
           the nation has changed since you last looked?
         </p>
 

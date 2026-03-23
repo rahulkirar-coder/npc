@@ -39,6 +39,7 @@ const TOGGLE_BUTTON_STYLE = (active: boolean): React.CSSProperties => ({
   cursor: "pointer",
   transition: "all 0.3s ease",
   outline: "none",
+  fontFamily: "'Lusail', sans-serif",
 });
 
 const TogglePanel: React.FC<TogglePanelProps> = ({

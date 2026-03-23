@@ -54,10 +54,11 @@ interface Props {
 
 // --- Styles ---
 const CHART_TITLE_STYLE: React.CSSProperties = {
-  fontSize: "14px",
-  fontWeight: "700",
+  fontSize: "18px",
+  fontWeight: "600",
   color: "#FF8C69",
   marginBottom: "15px",
+  fontFamily: "'Lusail', sans-serif",
 };
 
 const RESET_BTN_STYLE: React.CSSProperties = {
@@ -146,12 +147,6 @@ export const EmploymentRightPanel: React.FC<Props> = ({
     else if (lowerText.includes("employment")) handleTransition("/employment");
     else handleTransition("/establishment");
   };
-
-  const EMPLOYMENT_CHIPS = [
-    "Analyze workforce distribution by Economic Activity",
-    "Compare Private vs. Public employment",
-    "Unemployment rates by Age Group and Nationality",
-  ];
 
   // --- Helper: Format Numbers ---
   const fmt = (n: number) => {
@@ -268,6 +263,8 @@ export const EmploymentRightPanel: React.FC<Props> = ({
             fill={color20}
             rx={1}
             ry={1}
+            fontSize={10}
+            fontFamily="Lusail, sans-serif"
           />
         )}
       </g>
@@ -306,8 +303,9 @@ export const EmploymentRightPanel: React.FC<Props> = ({
           dy={4}
           textAnchor="middle"
           fill={isSelected ? "#FF8C69" : "#fff"}
-          fontSize={10}
+          fontSize={12}
           fontWeight={isSelected ? 700 : 600}
+          fontFamily="Lusail, sans-serif"
         >
           {payload.value}
         </text>
@@ -361,7 +359,7 @@ export const EmploymentRightPanel: React.FC<Props> = ({
           }}
         >
           {/* CHART 1: Activity Butterfly (Nested Bars) - UPDATED to use NestedButterflyChart */}
-          <div className="glass-card">
+          <div id="chart-8" className="glass-card">
             <div style={CHART_TITLE_STYLE}>
               Distribution of Economic Activities by Nationality & Gender
             </div>
@@ -375,6 +373,7 @@ export const EmploymentRightPanel: React.FC<Props> = ({
                 fontSize: "10px",
                 fontWeight: 700,
                 color: "#94a3b8",
+                fontFamily: "'Lusail', sans-serif",
               }}
             >
               <span>QATARI (Left)</span>
@@ -400,7 +399,7 @@ export const EmploymentRightPanel: React.FC<Props> = ({
           </div>
 
           {/* CHART 2: Skill Level (Grouped Nested Bars) */}
-          <div className="glass-card">
+          <div id="chart-9" className="glass-card">
             <div style={CHART_TITLE_STYLE}>
               Distribution of Employees by Skill Level, Nationality & Gender
             </div>
@@ -488,7 +487,9 @@ export const EmploymentRightPanel: React.FC<Props> = ({
                 style={{ display: "flex", gap: "8px", alignItems: "center" }}
               >
                 <span
-                  style={{ fontWeight: 700, color: "#fff", minWidth: "30px" }}
+                  style={{
+                    fontWeight: 700, color: "#fff", minWidth: "30px",
+                  }}
                 >
                   2025:
                 </span>
@@ -517,7 +518,7 @@ export const EmploymentRightPanel: React.FC<Props> = ({
           </div>
 
           {/* CHART 3: Sector Distribution (Concentric Donut) */}
-          <div className="glass-card">
+          <div id="chart-10" className="glass-card">
             <div style={CHART_TITLE_STYLE}>Distribution by Sector</div>
             <div style={{ display: "flex", width: "100%" }}>
               <div
@@ -571,8 +572,9 @@ export const EmploymentRightPanel: React.FC<Props> = ({
                         backgroundColor: "#fff",
                         border: "none",
                         color: "#fff",
-                        fontSize: "11px",
+                        fontSize: "12px",
                         borderRadius: "8px",
+                        fontFamily: "Lusail, sans-serif",
                       }}
                       // @ts-ignore
                       formatter={(val) => val.toLocaleString()}
@@ -587,8 +589,9 @@ export const EmploymentRightPanel: React.FC<Props> = ({
                     transform: "translate(-50%, -50%)",
                     textAlign: "center",
                     color: "white",
-                    fontSize: "12px",
+                    fontSize: "14px",
                     fontWeight: 700,
+                    fontFamily: "Lusail, sans-serif",
                   }}
                 >
                   {totalSector2025.toLocaleString()}
@@ -636,7 +639,7 @@ export const EmploymentRightPanel: React.FC<Props> = ({
 
                     </div>
                     <div style={{ display: "flex", gap: "8px" }}>
-                      <span style={{ fontWeight: 700, color: "#fff" }}>
+                      <span style={{ fontFamily: "Lusail, sans-serif", fontSize: "10px", fontWeight: 700, color: "#fff" }}>
                         {item.value.toLocaleString()}
                       </span>
                       <span>{item.percent}</span>

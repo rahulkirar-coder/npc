@@ -1,10 +1,11 @@
 import React from "react";
 
 const TITLE_STYLE: React.CSSProperties = {
-    fontSize: "14px",
+    fontSize: "16px",
     fontWeight: "600",
     marginBottom: "12px",
     color: "#FF8C69",
+    fontFamily: "'Lusail', sans-serif",
 };
 
 // Updated Gradient
@@ -19,9 +20,10 @@ const LEGEND_BAR_STYLE: React.CSSProperties = {
 const LABELS_STYLE: React.CSSProperties = {
     display: "flex",
     justifyContent: "space-between",
-    fontSize: "12px",
+    fontSize: "14px",
     color: "#ccc",
     fontWeight: 500,
+    fontFamily: "'Lusail', sans-serif",
 };
 
 interface FooterProps {

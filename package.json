@@ -15,9 +15,14 @@
     "@lottiefiles/dotlottie-react": "^0.17.12",
     "axios": "^1.13.6",
     "h3-js": "^4.4.0",
+    "html2canvas": "^1.4.1",
+    "install": "^0.13.0",
+    "jspdf": "^4.2.0",
+    "jspdf-autotable": "^5.0.7",
     "lodash": "4.17.21",
     "lucide-react": "^0.562.0",
     "mapbox-gl": "^3.9.2",
+    "npm": "^11.11.1",
     "papaparse": "^5.5.3",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
@@ -25,7 +30,8 @@
     "react-redux": "^8.0.5",
     "react-router-dom": "^7.11.0",
     "recharts": "^3.6.0",
-    "redux": "^4.2.1"
+    "redux": "^4.2.1",
+    "uuid": "^13.0.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.25.0",

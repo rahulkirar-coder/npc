@@ -10,11 +10,13 @@ const LEGEND_TH_STYLE: React.CSSProperties = {
     background: "rgba(255,255,255,0.05)",
     fontWeight: 600,
     color: "#e2e8f0",
+    fontFamily: "'Lusail', sans-serif",
 };
 const LEGEND_TD_STYLE: React.CSSProperties = {
     padding: "4px",
     textAlign: "center",
     borderBottom: "1px solid rgba(255,255,255,0.05)",
+    fontFamily: "'Lusail', sans-serif",
 };
 const LEGEND_DOT_STYLE = (color: string): React.CSSProperties => ({
     display: "inline-block",
@@ -43,7 +45,8 @@ const LEGEND_TABLE_STYLE: React.CSSProperties = {
     width: "100%",
     borderCollapse: "separate",
     borderSpacing: 0,
-    fontSize: "8px",
+    fontFamily: "'Lusail', sans-serif",
+    fontSize: "10px",
     color: "#e2e8f0",
     border: "1px solid rgba(255,255,255,0.1)",
     borderRadius: "8px",

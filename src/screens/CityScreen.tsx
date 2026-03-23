@@ -6,27 +6,10 @@ import type { LineLayer, FillExtrusionLayer } from "mapbox-gl";
 import type { FeatureCollection, Feature } from "geojson";
 import { useNavigate } from "react-router-dom";
 import { BottomInputPanel } from "../components/AIChat";
-import { YELLOW_LAYER_COLOR, parseRobustCSV, getMaxZFromWkt } from "../util";
+import { YELLOW_LAYER_COLOR } from "../util";
 import { Header } from "../components/Header";
 import { LoadingOverlay } from "../components/LoadingOverlay";
-
-// --- Styles ---
-const SCREEN_STYLE: React.CSSProperties = {
-  position: "absolute",
-  width: "100%",
-  height: "100%",
-  top: 0,
-  left: 0,
-  overflow: "hidden",
-  pointerEvents: "none",
-};
-
-const UI_CONTAINER_STYLE: React.CSSProperties = {
-  position: "relative",
-  width: "100%",
-  height: "100%",
-  pointerEvents: "none",
-};
+import { TypewriterText } from "../utils/commonFunction";
 
 // --- Helper: Parse WKT Polygon with Z to GeoJSON & Height ---
 const parseBuildingGeometry = (
@@ -391,15 +374,131 @@ export const CityScreen = () => {
     // "Compare population between Doha and Al Daayen",
   ];
 
+  const [chatData, setChatData] = useState<any>({})
+
   return (
     <div style={SCREEN_STYLE}>
-      <LoadingOverlay/>
+      <LoadingOverlay />
       <div style={UI_CONTAINER_STYLE}>
+
+        {chatData?.summary &&
+          <div
+            style={{
+              position: "absolute",
+              bottom: "20vh", // responsive instead of 150px
+              left: "50%",
+              transform: "translateX(-50%)",
+
+              padding: "12px 16px",
+              width: "90%", // mobile friendly
+              maxWidth: "700px", // limit on large screens
+
+              minHeight: "120px",
+              maxHeight: "50vh", // responsive height
+
+              borderRadius: "20px",
+              background: "rgba(30, 41, 59, 0.8)",
+
+              display: "flex",
+              flexDirection: "column",
+              gap: "10px",
+              pointerEvents: "auto",
+            }}
+          >
+            {/* Header */}
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "flex-end",
+                flexShrink: 0, // prevent shrinking
+              }}
+            >
+              <p>{chatData?.question}</p>
+            </div>
+
+            {/* Scrollable Content */}
+            <div
+              style={{
+                overflowY: "auto",
+                maxHeight: "300px", // 👈 SCROLL AFTER 300px
+                width: "100%",
+              }}
+            >
+              <TypewriterText text={chatData?.summary || ""} />
+            </div>
+          </div>
+        }
+
         <BottomInputPanel
           chips={COMMON_CHIPS}
           onSubmit={processTextAndNavigate}
+          onDataUpdate={(data: any) => {
+            setChatData(data);
+            console.log(data?.summary, "Data updated");
+
+            console.log(data)
+          }}
         />
       </div>
     </div>
   );
+};
+
+
+
+// --- Styles ---
+const SCREEN_STYLE: React.CSSProperties = {
+  position: "absolute",
+  width: "100%",
+  height: "100%",
+  top: 0,
+  left: 0,
+  overflow: "hidden",
+  pointerEvents: "none",
+};
+
+const UI_CONTAINER_STYLE: React.CSSProperties = {
+  position: "relative",
+  width: "100%",
+  height: "100%",
+  pointerEvents: "none",
+};
+
+const CHAT_STYLES = {
+  container: {
+    position: "absolute",
+    bottom: "20vh",
+    left: "50%",
+    transform: "translateX(-50%)",
+    padding: "12px 16px",
+    width: "90%",
+    maxWidth: "700px",
+    minHeight: "120px",
+    maxHeight: "50vh",
+    borderRadius: "20px",
+    background: "rgba(30, 41, 59, 0.8)",
+    display: "flex",
+    flexDirection: "column",
+    gap: "10px",
+    pointerEvents: "auto",
+    backdropFilter: "blur(8px)", // Added a slight blur for a modern glassmorphism look
+    color: "#ffffff",
+  } as React.CSSProperties,
+
+  header: {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "flex-end",
+    flexShrink: 0,
+    fontSize: "0.9rem",
+    opacity: 0.8,
+  } as React.CSSProperties,
+
+  scrollArea: {
+    overflowY: "auto",
+    maxHeight: "300px",
+    width: "100%",
+    scrollbarWidth: "thin", // For Firefox
+  } as React.CSSProperties,
 };
