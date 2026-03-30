@@ -150,7 +150,7 @@ export const DisabilityScreen = () => {
       dispatch(setLoading(true, "Disability Distribution..."));
 
       const response = await fetch(
-        "https://poc-backend-wheat.vercel.app/disability/zone"
+        `${import.meta.env.VITE_API_BASE_URL}/disability/zone`
       );
       if (!response.ok) throw new Error("API Error");
       const json = await response.json();

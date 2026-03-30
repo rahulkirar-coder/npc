@@ -554,36 +554,46 @@ export const PopulationScreen = () => {
 
   const formatPanelData = (rawData: any) => {
     const maritalMap: any = {};
-    rawData.marital.forEach((item: any) => {
-      if (!maritalMap[item.status])
+    rawData?.marital?.forEach((item: any) => {
+      if (!maritalMap[item.status]) {
         maritalMap[item.status] = {
           name: item.status,
           maleVal: 0,
           femaleVal: 0,
         };
-      if (item.gender === "Male")
+      }
+      if (item.gender.toLowerCase() === "male")
         maritalMap[item.status].maleVal += item.totalPopulation;
       else maritalMap[item.status].femaleVal += item.totalPopulation;
     });
     const eduMap: any = {};
-    rawData.education.forEach((item: any) => {
+    rawData?.education?.forEach((item: any) => {
+      if (!item?.educationLevel) return;
       const rawName = item.educationLevel;
+
       const displayName = item.educationLevel
         .replace("Read and Write", "Read and Write")
         .replace("Post-Secondary", "Secondary & Post")
         .replace("University", "University & Above");
-      if (!eduMap[displayName])
+
+      if (!eduMap[displayName]) {
         eduMap[displayName] = {
           name: displayName,
           rawName: rawName,
           Male: 0,
           Female: 0,
         };
-      if (item.gender === "Male")
+      }
+
+      const gender = item.gender?.trim().toLowerCase();
+
+      if (gender === "male" || gender === "m") {
         eduMap[displayName].Male += item.totalPopulation;
-      else eduMap[displayName].Female += item.totalPopulation;
+      } else if (gender === "female" || gender === "f") {
+        eduMap[displayName].Female += item.totalPopulation;
+      }
     });
-    const pyramid = rawData.pyramid.map((item: any) => ({
+    const pyramid = rawData?.pyramid?.map((item: any) => ({
       name: item.ageGroup,
       mq: item.maleQatari,
       mnq: item.maleNonQatari,
@@ -594,7 +604,7 @@ export const PopulationScreen = () => {
       marital: Object.values(maritalMap),
       education: Object.values(eduMap),
       pyramid: pyramid,
-      nationality: rawData.nationality || []
+      nationality: rawData?.nationality || []
     };
   };
 
