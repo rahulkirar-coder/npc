@@ -81,6 +81,8 @@ export const BottomInputPanel: React.FC<BottomInputPanelProps> = ({
   const [inputValue, setInputValue] = useState("");
   const [apiQuestions, setApiQuestions] = useState<QuestionItem[]>([]);
 
+  const notCity = window.location.pathname !== "/city";
+
   const navigate = useNavigate();
   const location = useLocation();
   const { map } = useMap();
@@ -343,16 +345,38 @@ export const BottomInputPanel: React.FC<BottomInputPanelProps> = ({
 
       const response: any = await apiMethod.query(JSON.stringify({ query: queryText, threadId: sessionId ? sessionId : null }))
 
+      console.log(response, "===@@@");
+
       if (response?.data?.status === 200) {
         const json = response?.data;
         const data = json?.ouptput;
         setInputValue("");
 
-        console.log(json?.chatId, "===@@@")
-
         localStorage.setItem("sessionID", json?.sessionId);
 
-        getUrlAfterChat(json?.chatId)
+        if (notCity) {
+          getUrlAfterChat(json?.chatId)
+        }
+
+        // ✅ NEW: Handle responseData (NO NAVIGATION)
+        if (json?.responseData) {
+          const responseData = json.responseData;
+
+          const chatState = {
+            queryData: null, // no graph
+            summary: responseData.summary || "",
+            question: responseData.query,
+            recommendations: [],
+            chatID: json?.chatId,
+          };
+
+          if (onDataUpdate) {
+            onDataUpdate(chatState);
+          }
+
+          dispatch(setLoading(false));
+          return;
+        }
 
         const isGeneric = json.genericQuery;
         // Prioritize summary (markdown), fallback to txt
@@ -381,6 +405,7 @@ export const BottomInputPanel: React.FC<BottomInputPanelProps> = ({
           dispatch(setLoading(false));
           return;
         }
+
 
         // 2. Specific Query: Navigate or Update Screen Data..
         if (data && data.graphScreeen) {
@@ -413,6 +438,8 @@ export const BottomInputPanel: React.FC<BottomInputPanelProps> = ({
           }
         }
       }
+
+      console.log(response, response?.response, "===@@@");
 
       onSubmit(queryText);
     } catch (error) {
@@ -448,7 +475,15 @@ export const BottomInputPanel: React.FC<BottomInputPanelProps> = ({
   };
 
   const chipsToDisplay = [
-    ...(chips || []).map((c) => ({ question: c, screen: "" })),
+    ...(chips || []).map((c) => {
+      let questionText = "";
+      if (typeof c === "string") {
+        questionText = c;
+      } else if (c && typeof c === "object") {
+        questionText = (c as any).Question || (c as any).question || "";
+      }
+      return { question: questionText, screen: "" };
+    }),
     ...apiQuestions,
   ];
 
@@ -456,7 +491,6 @@ export const BottomInputPanel: React.FC<BottomInputPanelProps> = ({
     .filter((v, i, a) => a.findIndex((t) => t.question === v.question) === i)
     .slice(0, 6);
 
-  const notCity = window.location.pathname !== "/city";
 
   return (
     <div
@@ -467,7 +501,7 @@ export const BottomInputPanel: React.FC<BottomInputPanelProps> = ({
       }
       style={notCity ? { width: "100%" } : { width: "400px" }}
     >
-      
+
       <div className="chips-container" style={{ width: notCity ? "100%" : "800px" }}>
         {uniqueChips.map((chip, index) => (
           <div
